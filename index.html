@@ -1,60 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Temperature Converter</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-</head>
-
-<body>
-    <div class="container">
-        <div class="task-bar">
-            <div id="p1"></div>
-            <!-- <div class="icons">
-                <i class="bi bi-bell-slash-fill"></i>
-                <i class="bi bi-bluetooth"></i>
-                <i class="bi bi-battery-charging"></i>
-            </div> -->
-        </div>
-        <h1>Temperature Converter</h1>
-        <div class="inputs">
-            <div style="display: flex; flex-direction: column;">
-                <label for="degree">Value <span id="small">(In Numbers...)</span></label>
-                <input type="number" name="degree" id="inputValue" required>
-            </div>
-            <div class="inptsss">
-                <div>
-                    <label for="type">From</label>
-                    <select name="type" id="type1">
-                        <option value="celcius">Celcius</option>
-                        <option value="fahrenheit">Fahrenheit</option>
-                        <option value="kelvin">Kelvin</option>
-                        <option value="rankine">Rankine</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="type">To</label>
-                    <select name="type" id="type2">
-                        <option value="celcius">Celcius</option>
-                        <option value="fahrenheit">Fahrenheit</option>
-                        <option value="kelvin">Kelvin</option>
-                        <option value="rankine">Rankine</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-        <button type="submit" id="btn" onclick="temperature()">Convert</button>
-        <div class="resultss">
-            <label for="result">Result</label>
-            <div id="result"></div>
-        </div>
-    </div>
-    
-    <script src="main.js"></script>
-</body>
-
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Temperature converter</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#163932;font:16px system-ui}main{width:min(850px,92%);margin:6vh auto}header{display:flex;align-items:center;gap:12px;font:bold 12px monospace;letter-spacing:2px}header:before{content:'';width:42px;height:25px;background:repeating-linear-gradient(90deg,#e65333 0 3px,transparent 3px 7px)}h1{font:normal clamp(38px,6vw,62px)/1.05 Georgia;margin:28px 0}section{background:#113e36;color:white;padding:clamp(20px,4vw,44px);border-radius:26px;box-shadow:0 15px 35px #143c3218}.pair,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pair>div{flex:1;min-width:0}label,small{display:block;color:#bad5cd;font-size:14px}input,output{display:block;font:500 clamp(24px,4vw,42px) system-ui;letter-spacing:-1px;background:none;color:white;width:100%;border:none;padding:12px 0;overflow-wrap:anywhere}output{color:#e1ff98}button,select{font:inherit;border:1px solid #bdcac3;border-radius:22px;background:transparent;color:inherit;padding:10px 16px;min-height:44px;cursor:pointer}select{width:100%;background:#215047;color:white}button:hover{background:#dfff99;color:#123c36}#swap{background:#ff8561;border:0;color:#163932;font-size:23px}footer{justify-content:space-between;padding-top:20px;margin-top:24px;border-top:1px solid #ffffff40}nav{margin:18px 0}h2{font:normal 26px Georgia;margin:32px 0 12px}#all{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}article{border-top:2px solid #235446;padding-top:12px;overflow-wrap:anywhere}strong{display:block;font-size:21px;margin-top:7px}@media(max-width:640px){.pair{display:grid;grid-template-columns:1fr}.pair>div{width:100%}#swap{justify-self:center;transform:rotate(90deg)}#all{grid-template-columns:1fr 1fr}main{margin:24px auto}nav button{font-size:14px;padding:9px}}
+</style></head><body><main><header>MEASUREMENT LAB</header><h1>Temperature converter</h1><section><div class="pair"><div><label for="v">Temperature</label><input type="number" step="any" id="v" value="25"><select aria-label="From" id="a"></select></div><button id="swap" aria-label="Swap units">⇄</button><div><small>Converted value</small><output id="r" for="v a b"></output><select id="b" aria-label="To"></select></div></div><footer><small id="hint" role="status"></small><button id="copy">Copy result</button></footer></section><nav aria-label="Reference temperatures"><button data-v="0">Freezing · 0°C</button><button data-v="37">Body · 37°C</button><button data-v="100">Boiling · 100°C</button></nav><h2>All four scales</h2><div id="all"></div></main>
+<script>
+const convert=(v,a,b)=>{const scale=[1,1.8,1,1.8],zero=[-273.15,-459.67,0,0];if(!Number.isFinite(v)||v<zero[a])return null;return (v-zero[a])/scale[a]*scale[b]+zero[b]}, $=id=>document.getElementById(id), units=['Celsius','Fahrenheit','Kelvin','Rankine'],suffix=['°C','°F','K','°R'],v=$('v'),a=$('a'),b=$('b');
+for(const el of [a,b])units.forEach((n,i)=>el.add(new Option(n+' ('+suffix[i]+')',i)));b.value='1';
+function update(){const value=v.valueAsNumber,x=convert(value,+a.value,+b.value),ok=Number.isFinite(x),fmt=i=>Number(convert(value,+a.value,i).toPrecision(12))+' '+suffix[i];$('r').textContent=ok?fmt(+b.value):'—';$('copy').disabled=!ok;$('copy').textContent='Copy result';$('hint').textContent=ok?'Equivalent to '+fmt(2):!Number.isFinite(value)?'Enter a number.':x===null?'Below absolute zero.':'Value out of range.';$('all').replaceChildren();units.forEach((n,i)=>{const el=document.createElement('article'),num=document.createElement('strong');num.textContent=ok?fmt(i):'—';el.append(n,num);$('all').append(el)})}
+for(const el of [a,b,v])el.oninput=update;
+$('swap').onclick=()=>{const x=convert(v.valueAsNumber,+a.value,+b.value);if(Number.isFinite(x))v.value=Number(x.toPrecision(12));[a.value,b.value]=[b.value,a.value];update()};document.querySelectorAll('[data-v]').forEach(el=>el.onclick=()=>{a.value='0';if(b.value==='0')b.value='1';v.value=el.dataset.v;update()});$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('r').textContent);$('copy').textContent='Copied'}catch{$('hint').textContent='Select the result to copy it manually.'}};update();
+</script></body></html>
